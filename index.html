@@ -61,6 +61,13 @@
   .slide.banner{display:block}
   .slide.banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 
+  .ovl{position:absolute;left:49%;top:7%;width:34%;color:#1d2433;--ac:#1d3fc4;--acfg:#fff;--fg:#1d2433;--bg:#f3dcc6}
+  .ovl .kick{display:inline-flex;align-items:center;gap:.8em;font-size:clamp(10px,.75vw,16px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#1d3fc4;margin-bottom:.9vw}
+  .ovl .kick::before{content:"";width:2.2em;height:2px;background:#1d3fc4}
+  .ovl h2{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.5vw,64px);line-height:.95;text-transform:uppercase;margin-bottom:1.3vw}
+  .ovl h2 em{font-style:italic;text-transform:none;font-weight:500;color:#1d3fc4}
+  .ovl .btns{display:flex;gap:clamp(8px,.7vw,14px);flex-wrap:wrap}
+
   /* promo banners (HTML, real buttons) */
   .promo{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--bg);color:var(--fg);overflow:hidden}
   .promo::before{content:attr(data-watermark);position:absolute;right:-1%;bottom:-14%;font-family:var(--display);font-weight:700;font-size:26vw;line-height:1;letter-spacing:-.02em;color:var(--fg);opacity:.05;white-space:nowrap;pointer-events:none}
@@ -230,6 +237,9 @@
     nav.main{gap:16px;font-size:11px;flex-wrap:wrap;justify-content:center}
     .hero{width:100%;margin-top:0;aspect-ratio:4/3}
     .slide.banner img{object-position:59% center}
+    .ovl{left:6%;right:6%;top:6%;width:auto;background:rgba(246,230,212,.86);padding:12px 14px;backdrop-filter:blur(2px)}
+    .ovl h2{font-size:24px;margin-bottom:10px}
+    .ovl .kick{font-size:10px;margin-bottom:6px}
     .promo{grid-template-columns:1fr}
     .promo .txt{padding:0 7%}
     .promo h2{font-size:34px;margin-bottom:10px}
@@ -370,6 +380,9 @@ const CONFIG = {
   // Hero slides: set image to a banner photo path to replace the drawn background
   slides: [
     // Image banner: text and button are baked into the picture, so the whole banner links
+    { type:"image", src:"images/collection-banner.jpg", alt:"The full Zohran collection: tees, hoodie, caps, long-sleeve and mug",
+      overlay:{ kicker:"Holiday collection", title:"Gifts for every<br><em>New Yorker</em>",
+        buttons:[{label:"Shop all", tab:"all", style:"solid"},{label:"Shop hats", filter:"cap", style:"ghost"}] } },
     { type:"image", src:"images/gift-shop-banner.jpg", alt:"The Gift Shop: discover more", tab:"all" },
 
     // HTML promo banners. To add an official photo of Mamdani, set person:{src:"images/your-cutout.png", right:"2%"}
@@ -506,6 +519,10 @@ function renderHero(){
   const n=CONFIG.slides.length;
   $("#hero").innerHTML = CONFIG.slides.map((s,i)=>{
     const on = i===0?"on":"";
+    if(s.type==="image" && s.overlay){ const o=s.overlay;
+      return `<div class="slide banner ${on}"><img src="${s.src}" alt="${s.alt||""}">
+        <div class="ovl"><div class="kick">${o.kicker}</div><h2>${o.title}</h2>
+          <div class="btns">${o.buttons.map(b=>`<a href="#trend" class="pbtn ${b.style||"solid"}" ${actionAttrs(b)}>${b.label}</a>`).join("")}</div></div></div>`; }
     if(s.type==="image") return `<a class="slide banner ${on}" href="#trend" ${actionAttrs(s)}><img src="${s.src}" alt="${s.alt||""}"></a>`;
     const t=s.theme;
     const person = s.person&&s.person.src ? `<img class="person" src="${s.person.src}" alt="${s.person.alt||""}" style="right:${s.person.right||"2%"}">` : "";
