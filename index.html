@@ -233,7 +233,7 @@
       <a href="#trend" data-filter="longsleeve">Shirts</a>
       <a href="#trend" data-filter="hoodie">Hoodies</a>
       <a href="#trend" data-filter="cap">Hats</a>
-      <a href="#trend" data-filter="coin">Coins</a>
+      <a href="#trend" data-filter="coin,mug,pin">Accessories</a>
       <a href="#trend" data-tab="sale" class="sale">Sale</a>
     </nav>
     <div class="util">
@@ -292,7 +292,7 @@
         <a href="#trend" data-filter="tee">Tees &amp; shirts</a>
         <a href="#trend" data-filter="hoodie">Hoodies</a>
         <a href="#trend" data-filter="cap">Hats</a>
-        <a href="#trend" data-filter="coin">Coins</a>
+        <a href="#trend" data-filter="coin,mug,pin">Mugs, pins &amp; coins</a>
       </div>
       <div>
         <h4>Help</h4>
@@ -361,7 +361,16 @@ const PRODUCTS = [
     sizes:["One size"], colors:[{n:"Royal blue",h:"#2433b5"}] },
   { id:"longsleeve", name:"Zohran for NYC Long-Sleeve", cat:"Shirts", price:38, art:"longsleeve", image:"images/longsleeve-nyc.jpg", sale:true, was:45,
     desc:"Midweight long-sleeve tee with the \"Zohran for New York City\" chest print.",
-    sizes:["S","M","L","XL","2XL"], colors:[{n:"Black",h:"#1b1c20"}] },
+    sizes:["S","M","L","XL","2XL"], colors:[{n:"Black",h:"#1b1c20",img:"images/longsleeve-nyc.jpg"},{n:"White",h:"#f4f2ee",img:"images/longsleeve-nyc-white.jpg"}] },
+  { id:"tee-affordable", name:"Affordable New York Tee", cat:"Tees", price:30, art:"tee", image:"images/tee-affordable.jpg", tag:"New", sale:false,
+    desc:"Navy tee with the \"Zohran for an affordable New York\" print. Unisex fit.",
+    sizes:["S","M","L","XL","2XL"], colors:[{n:"Navy",h:"#1f3550"}] },
+  { id:"mug", name:"112th Mayor Mug", cat:"Mugs", price:22, art:"mug", image:"images/mug-112th-mayor.jpg", sale:false,
+    desc:"Cobalt ceramic mug with gold \"Zohran Kwame Mamdani, 112th Mayor, City of New York\" print.",
+    sizes:null, colors:[{n:"Cobalt",h:"#23206b"}] },
+  { id:"pin", name:"Zohran for NYC Button", cat:"Pins", price:5, art:"pin", image:"images/pin-nyc.jpg", sale:false,
+    desc:"Round pin-back button with the \"Zohran for New York City\" logo.",
+    sizes:null, colors:[{n:"Royal blue",h:"#1347e0"}] },
   { id:"coin", name:"Commemorative Coin", cat:"Coins", price:25, art:"coin", image:"", tag:"Limited", sale:false,
     desc:"Die-struck 1.75\" collectible coin in a protective capsule.",
     sizes:null, colors:[{n:"Antique brass",h:"#b08d57"},{n:"Silver",h:"#b9bcc2"}] }
@@ -370,13 +379,13 @@ const PRODUCTS = [
 const TABS = [
   {id:"all", label:"Trending now", match:()=>true},
   {id:"apparel", label:"Apparel", match:p=>["tee","longsleeve","hoodie"].includes(p.art)},
-  {id:"caps-coins", label:"Hats & coins", match:p=>["cap","coin"].includes(p.art)},
+  {id:"accessories", label:"Accessories", match:p=>["cap","coin","mug","pin"].includes(p.art)},
   {id:"sale", label:"Sale", match:p=>p.sale}
 ];
 const CATEGORY_TILES = [
   {label:"Apparel", product:"hoodie", tab:"apparel"},
   {label:"Hats", product:"trucker", filter:"cap"},
-  {label:"Coins", product:"coin", filter:"coin"}
+  {label:"Accessories", product:"mug", filter:"coin,mug,pin"}
 ];
 
 /* ---------- helpers ---------- */
@@ -407,7 +416,12 @@ function artSVG(kind,color){
   if(kind==="coin"){ const id="g"+(gid++); return o+`<defs><radialGradient id="${id}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${shade(color,60)}"/><stop offset=".6" stop-color="${color}"/><stop offset="1" stop-color="${shade(color,-50)}"/></radialGradient></defs><circle cx="104" cy="108" r="74" fill="${shade(color,-70)}" opacity=".35"/><circle cx="100" cy="100" r="74" fill="url(#${id})" stroke="${shade(color,-60)}" stroke-width="3"/><circle cx="100" cy="100" r="62" fill="none" stroke="${shade(color,-45)}" stroke-width="2" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="50" fill="none" stroke="${shade(color,30)}" stroke-width="1.5"/><text x="100" y="62" text-anchor="middle" font-family="Lato,sans-serif" font-size="9" font-weight="700" letter-spacing="3" fill="${shade(color,-70)}">OFFICIAL</text><text x="100" y="146" text-anchor="middle" font-family="Lato,sans-serif" font-size="9" font-weight="700" letter-spacing="3" fill="${shade(color,-70)}">EDITION</text>${mark(76,86,48,28,"#ffffff")}</svg>`; }
   return o+`</svg>`;
 }
-const visual=(p,color)=>p.image?`<img src="${p.image}" alt="${p.name}">`:artSVG(p.art,color||p.colors[0].h);
+const visual=(p,c)=>{
+  if(typeof c==="string") c=p.colors.find(x=>x.h===c);
+  c=c||p.colors[0];
+  const img=(c&&c.img)||p.image;
+  return img?`<img src="${img}" alt="${p.name}${c?" – "+c.n:""}">`:artSVG(p.art,c?c.h:p.colors[0].h);
+};
 const byArt=a=>PRODUCTS.find(p=>p.art===a);
 
 /* ---------- state ---------- */
@@ -450,7 +464,7 @@ function goSlide(i){ slide=i; $$(".slide").forEach((s,j)=>s.classList.toggle("on
 /* ---------- trending carousel ---------- */
 function renderTabs(){ $("#tabs").innerHTML=TABS.map(t=>`<button class="tab ${t.id===tab&&!only?"on":""}" data-tab="${t.id}">${t.label}</button>`).join(""); }
 function renderTrack(){
-  const list = only ? PRODUCTS.filter(p=>p.art===only) : PRODUCTS.filter(TABS.find(t=>t.id===tab).match);
+  const list = only ? PRODUCTS.filter(p=>only.split(",").includes(p.art)) : PRODUCTS.filter(TABS.find(t=>t.id===tab).match);
   $("#track").innerHTML = list.length ? list.map(p=>`
     <div class="pcard" data-id="${p.id}">
       <div class="tile">${p.tag?`<span class="tag">${p.tag}</span>`:""}${p.sale?`<span class="tag" style="color:var(--accent)">Sale</span>`:""}${visual(p)}</div>
@@ -477,7 +491,7 @@ function drawProduct(){
   const {p,color,size,qty}=sel, need=p.sizes&&p.sizes.length>1;
   $("#modal").innerHTML=`<button class="x" data-close>×</button>
   <div class="pd">
-    <div class="art">${visual(p,color.h)}</div>
+    <div class="art">${visual(p,color)}</div>
     <div class="body">
       <div><div class="cat">${p.cat}</div><h3 style="margin:8px 0 10px">${p.name}</h3>
         <div class="price">${p.sale&&p.was?`<s style="color:var(--muted)">${money(p.was)}</s> `:""}${money(p.price)}</div></div>
@@ -509,7 +523,7 @@ function renderCart(){
   const left=CONFIG.freeShippingAt-subtotal();
   $("#items").innerHTML=`<div class="fine" style="padding:12px 0">${left>0?`You're ${money(left)} away from free shipping.`:"You've unlocked free shipping."}</div>`+
     cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `<div class="item">
-      <div class="thumb">${visual(p,i.color.h)}</div>
+      <div class="thumb">${visual(p,i.color)}</div>
       <div><h4>${p.name}</h4><div class="meta">${i.color.n}${i.size&&i.size!=="—"?" · "+i.size:""}</div><button class="rm" data-rm="${i.key}">Remove</button></div>
       <div style="text-align:right"><div style="font-size:14px;margin-bottom:6px">${money(p.price*i.qty)}</div>
         <div class="qty"><button data-cq="${i.key}|-1">−</button><span>${i.qty}</span><button data-cq="${i.key}|1">+</button></div></div></div>`}).join("");
