@@ -53,7 +53,7 @@
   @keyframes bump{50%{transform:scale(1.4)}}
 
   /* hero slider */
-  .hero{position:relative;aspect-ratio:2048/684;width:100%;overflow:hidden;background:var(--soft)}
+  .hero{position:relative;aspect-ratio:2048/684;width:calc(100% - 64px);max-width:1256px;margin:24px auto 0;overflow:hidden;background:var(--soft)}
   .slide.banner{display:block}
   .slide.banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
   .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:grid;place-items:center;background-size:cover;background-position:center}
@@ -202,6 +202,7 @@
     .util{display:none}
     .hdr{flex-direction:column;gap:16px}
     nav.main{gap:16px;font-size:11px;flex-wrap:wrap;justify-content:center}
+    .hero{width:100%;margin-top:0}
     .tabs{padding-left:0;gap:24px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
     .tab{font-size:16px;white-space:nowrap}
     .slide h1{font-size:34px;margin-bottom:12px}
