@@ -608,7 +608,24 @@ function addToCart(){
   renderCart(); hide("modal"); toast(`Added ${p.name} to cart`);
   $$("[data-count]").forEach(b=>{b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")});
 }
+/* ---------- cart persistence (survives refresh; per browser) ---------- */
+const CART_KEY="mamdani-shop-cart-v1";
+function saveCart(){
+  try{ localStorage.setItem(CART_KEY, JSON.stringify(cart.map(i=>({id:i.id,color:i.color.n,size:i.size,qty:i.qty})))); }catch(e){}
+}
+function loadCart(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
+    cart = raw.map(r=>{
+      const p=PRODUCTS.find(x=>x.id===r.id); if(!p) return null;          // product removed since
+      const color=p.colors.find(c=>c.n===r.color)||p.colors[0];
+      const qty=Math.max(1,Math.min(10,parseInt(r.qty)||1));
+      return {key:`${p.id}|${color.n}|${r.size}`, id:p.id, color, size:r.size, qty};
+    }).filter(Boolean);
+  }catch(e){ cart=[]; }
+}
 function renderCart(){
+  saveCart();
   const n=cart.reduce((s,i)=>s+i.qty,0);
   $$("[data-count]").forEach(b=>b.textContent=n);
   $("#subtotal").textContent=money(subtotal());
@@ -703,6 +720,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") hideAll(); });
 (function(){ const h=document.getElementById("siteHeader"); let on=false;
   const tick=()=>{ const y=window.scrollY; if(!on&&y>40){on=true;h.classList.add("scrolled")} else if(on&&y<4){on=false;h.classList.remove("scrolled")} };
   window.addEventListener("scroll",tick,{passive:true}); tick(); })();
+loadCart();
 renderChrome(); renderHero(); renderTabs(); renderTrack(); renderTiles(); renderCart();
 </script>
 </body>
