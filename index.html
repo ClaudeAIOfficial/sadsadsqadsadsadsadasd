@@ -546,8 +546,7 @@ function renderHero(){
     </div></div>`;
   }).join("") + (n>1 ? `
     <button class="harrow l" data-hstep="-1" aria-label="Previous banner"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2 2 10l8 8"/></svg></button>
-    <button class="harrow r" data-hstep="1" aria-label="Next banner"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 2 8 8-8 8"/></svg></button>
-    <div class="dots">${CONFIG.slides.map((_,i)=>`<button class="dot ${i===0?"on":""}" data-slide="${i}" aria-label="Banner ${i+1}"></button>`).join("")}</div>` : "");
+    <button class="harrow r" data-hstep="1" aria-label="Next banner"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 2 8 8-8 8"/></svg></button>` : "");
   startRotation();
   const hero=$("#hero"); hero.onmouseenter=()=>clearInterval(timer); hero.onmouseleave=startRotation;
 }
