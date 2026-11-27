@@ -630,8 +630,8 @@ function openCheckout(){
   $("#modal").innerHTML=`<button class="x" data-close>×</button>
   <form class="co" id="coForm">
     <div>
-      <h3>Checkout</h3>
-      <div class="notice"><b>Preview only.</b> Payment is not connected yet. When Shopify is linked, this step hands off to Shopify's secure checkout. Contributor fields and attestation wording are placeholders, so confirm them with compliance.</div>
+      <h3 style="margin-bottom:18px">Checkout</h3>
+      
       <fieldset><legend>Contact</legend><div class="fgrid">
         <div class="field"><label>First name</label><input required></div>
         <div class="field"><label>Last name</label><input required></div>
@@ -645,10 +645,8 @@ function openCheckout(){
       <fieldset><legend>Contributor information</legend><div class="fgrid">
         <div class="field"><label>Occupation</label><input required></div>
         <div class="field"><label>Employer</label><input required></div></div></fieldset>
-      <fieldset><legend>Attestations</legend>
-        <label class="check"><input type="checkbox" required> [Placeholder] I am a U.S. citizen or lawful permanent resident.</label>
-        <label class="check"><input type="checkbox" required> [Placeholder] This purchase is made from my own funds and not reimbursed by anyone else.</label>
-        <label class="check"><input type="checkbox" required> [Placeholder] I am not making this purchase on behalf of a corporation or other prohibited source.</label></fieldset>
+      <fieldset>
+        <label class="check"><input type="checkbox" required> <span>I agree to the <a href="${CONFIG.termsUrl}" target="_blank" style="text-decoration:underline">Terms</a> and <a href="${CONFIG.privacyUrl}" target="_blank" style="text-decoration:underline">Privacy Policy</a>.</span></label></fieldset>
       <button class="btn-dark" type="submit">Continue to payment</button>
     </div>
     <aside class="summary">
