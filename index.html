@@ -124,7 +124,7 @@
   /* collection tiles */
   .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-bottom:80px}
   .ctile{position:relative;aspect-ratio:1/1;background:var(--tile);overflow:hidden;display:grid;place-items:center;cursor:pointer}
-  .ctile svg,.ctile img{width:72%;margin-bottom:60px;transition:transform .5s}
+  .ctile svg,.ctile img{max-width:72%;max-height:86%;object-fit:contain;transition:transform .5s}
   .ctile:hover svg,.ctile:hover img{transform:scale(1.05)}
   .ctile .lbl{position:absolute;left:0;right:0;bottom:28px;text-align:center}
   .ctile .lbl h3{font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:.14em;text-transform:uppercase}
@@ -562,9 +562,8 @@ function renderTrack(){
 }
 function renderTiles(){
   $("#tiles").innerHTML = CATEGORY_TILES.map(t=>`
-    <a class="ctile" href="#trend" ${t.filter?`data-filter="${t.filter}"`:`data-tab="${t.tab}"`}>
+    <a class="ctile" href="#trend" aria-label="Shop ${t.label}" ${t.filter?`data-filter="${t.filter}"`:`data-tab="${t.tab}"`}>
       ${visual(PRODUCTS.find(p=>p.id===t.product))}
-      <div class="lbl"><h3>${t.label}</h3><span>Shop now</span></div>
     </a>`).join("");
 }
 
