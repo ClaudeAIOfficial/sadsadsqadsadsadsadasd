@@ -391,7 +391,7 @@ const CONFIG = {
     { label:"Zohran for NYC", url:"https://www.zohranfornyc.com", icon:"web" },
     { label:"Instagram", url:"https://www.instagram.com/zohrankmamdani/", icon:"instagram" },
     { label:"TikTok", url:"https://www.tiktok.com/@zohran_k_mamdani", icon:"tiktok" },
-    { label:"X", url:"https://x.com/ZohranKMamdani", icon:"x" }
+    { label:"X", url:"https://x.com/ZohranKMamdani", icon:"x", iconOnly:true }
   ],
   // The store's own privacy policy and terms (from the committee / store operator)
   privacyUrl: "#",
@@ -506,7 +506,7 @@ function renderChrome(){
     tiktok:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.9 3.8 4 4.1v3.2c-1.5 0-2.9-.4-4-1.2v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v3.3a2.4 2.4 0 1 0 1.4 2.2V3h3.2Z"/></svg>',
     x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>'
   };
-  $("#socialLinks").innerHTML = CONFIG.officialLinks.map(l=>`<a href="${l.url}" target="_blank" rel="noopener noreferrer">${ICON[l.icon]||""}<span>${l.label}</span></a>`).join("");
+  $("#socialLinks").innerHTML = CONFIG.officialLinks.map(l=>`<a href="${l.url}" target="_blank" rel="noopener noreferrer" aria-label="${l.label}">${ICON[l.icon]||""}${l.iconOnly?"":`<span>${l.label}</span>`}</a>`).join("");
   $("#legalLinks").innerHTML = `<a href="${CONFIG.privacyUrl}">Privacy</a><a href="${CONFIG.termsUrl}">Terms</a>`;
   $("#contactLink").href="mailto:"+CONFIG.contactEmail;
   document.title=name;
