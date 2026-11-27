@@ -331,7 +331,6 @@
     <div class="foot">
       <div>
         <div id="footSlot"></div>
-        <div class="disclaimer" id="paidFor"></div>
       </div>
       <div>
         <h4>Shop</h4>
@@ -486,7 +485,6 @@ function renderChrome(){
   $("#footSlot").innerHTML = CONFIG.logoUrlLight
     ? `<img class="foot-logo" src="${CONFIG.logoUrlLight}" alt="${name}">`
     : `<div class="brand-name" style="font-size:24px">${name}</div>`;
-  $("#paidFor").textContent=CONFIG.paidFor;
   $("#copy").textContent=`© ${new Date().getFullYear()} ${CONFIG.committee}. All rights reserved.`;
   $("#contactLink").href="mailto:"+CONFIG.contactEmail;
   document.title=name;
