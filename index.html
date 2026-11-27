@@ -290,7 +290,8 @@
       <a href="#trend" data-filter="longsleeve">Shirts</a>
       <a href="#trend" data-filter="hoodie">Hoodies</a>
       <a href="#trend" data-filter="cap">Hats</a>
-      <a href="#trend" data-filter="coin,mug,pin">Accessories</a>
+      <a href="#trend" data-filter="mug,pin">Accessories</a>
+      <a href="#trend" data-tab="collectibles">Collectibles</a>
       <a href="#trend" data-tab="sale" class="sale">Sale</a>
     </nav>
     <div class="util">
@@ -346,7 +347,8 @@
         <a href="#trend" data-filter="tee">Tees &amp; shirts</a>
         <a href="#trend" data-filter="hoodie">Hoodies</a>
         <a href="#trend" data-filter="cap">Hats</a>
-        <a href="#trend" data-filter="coin,mug,pin">Mugs, pins &amp; coins</a>
+        <a href="#trend" data-filter="mug,pin">Mugs &amp; pins</a>
+        <a href="#trend" data-tab="collectibles">Collectibles</a>
       </div>
       <div>
         <h4>Help</h4>
@@ -438,7 +440,13 @@ const PRODUCTS = [
   { id:"pin", name:"Zohran for NYC Button", cat:"Pins", price:5, art:"pin", image:"images/pin-nyc.jpg", sale:false,
     desc:"Round pin-back button with the \"Zohran for New York City\" logo.",
     sizes:null, colors:[{n:"Royal blue",h:"#1347e0"}] },
-  { id:"coin", name:"Commemorative Coin", cat:"Coins", price:25, art:"coin", image:"", tag:"Limited", sale:false,
+  { id:"coin-coge", name:"Commission on Government Efficiency", cat:"Collectibles", price:15, art:"coin", image:"images/coin-coge.jpg", tag:"New", sale:false,
+    desc:"Collectible coin with the Commission on Government Efficiency (COGE) design.",
+    sizes:null, colors:[{n:"Silver finish",h:"#c9cbd0"}] },
+  { id:"coin-sally", name:"Sally", cat:"Collectibles", price:15, art:"coin", image:"images/coin-sally.jpg", tag:"New", sale:false,
+    desc:"Collectible coin featuring Sally.",
+    sizes:null, colors:[{n:"Silver finish",h:"#c9cbd0"}] },
+  { id:"coin", name:"Commemorative Coin", cat:"Collectibles", price:25, art:"coin", image:"", tag:"Limited", sale:false,
     desc:"Die-struck 1.75\" collectible coin in a protective capsule.",
     sizes:null, colors:[{n:"Antique brass",h:"#b08d57"},{n:"Silver",h:"#b9bcc2"}] }
 ];
@@ -446,13 +454,14 @@ const PRODUCTS = [
 const TABS = [
   {id:"all", label:"Trending now", match:()=>true},
   {id:"apparel", label:"Apparel", match:p=>["tee","longsleeve","hoodie"].includes(p.art)},
-  {id:"accessories", label:"Accessories", match:p=>["cap","coin","mug","pin"].includes(p.art)},
+  {id:"accessories", label:"Accessories", match:p=>["cap","mug","pin"].includes(p.art)},
+  {id:"collectibles", label:"Collectibles", match:p=>p.art==="coin"},
   {id:"sale", label:"Sale", match:p=>p.sale}
 ];
 const CATEGORY_TILES = [
   {label:"Apparel", product:"hoodie", tab:"apparel"},
   {label:"Hats", product:"trucker", filter:"cap"},
-  {label:"Accessories", product:"mug", filter:"coin,mug,pin"}
+  {label:"Accessories", product:"mug", filter:"mug,pin"}
 ];
 
 /* ---------- helpers ---------- */
