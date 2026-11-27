@@ -341,10 +341,6 @@ const CONFIG = {
   slides: [
     // Image-only banner: text and button are part of the image, so the whole banner is the link
     { banner:"images/gift-shop-banner.jpg", alt:"The Gift Shop: discover more", tab:"all" },
-    { kicker:"Just dropped", title:"The Official Collection", sub:"Tees, shirts, hoodies & caps", cta:"Shop now", tab:"all",
-      image:"", bg:"linear-gradient(120deg,#c9b8a4 0%,#a99682 55%,#8c7a68 100%)", props:["hoodie","cap"] },
-    { kicker:"Limited edition", title:"The Commemorative Coin", sub:"Die-struck · Numbered capsule", cta:"Shop now", filter:"coin",
-      image:"", bg:"linear-gradient(120deg,#2a3448 0%,#1d2433 60%,#151a26 100%)", props:["coin"] }
   ]
 };
 
@@ -444,8 +440,8 @@ function renderHero(){
         <div class="sub">${s.sub}</div>
         <a href="#trend" class="btn-white" ${s.filter?`data-filter="${s.filter}"`:`data-tab="${s.tab||"all"}"`}>${s.cta}</a>
       </div></div>`;
-  }).join("") + `<div class="dots">${CONFIG.slides.map((_,i)=>`<button class="dot ${i===0?"on":""}" data-slide="${i}" aria-label="Slide ${i+1}"></button>`).join("")}</div>`;
-  clearInterval(timer); timer=setInterval(()=>goSlide((slide+1)%CONFIG.slides.length),6000);
+  }).join("") + (CONFIG.slides.length>1 ? `<div class="dots">${CONFIG.slides.map((_,i)=>`<button class="dot ${i===0?"on":""}" data-slide="${i}" aria-label="Slide ${i+1}"></button>`).join("")}</div>` : "");
+  clearInterval(timer); if(CONFIG.slides.length>1) timer=setInterval(()=>goSlide((slide+1)%CONFIG.slides.length),6000);
 }
 function goSlide(i){ slide=i; $$(".slide").forEach((s,j)=>s.classList.toggle("on",j===i)); $$(".dot").forEach((d,j)=>d.classList.toggle("on",j===i)); }
 
