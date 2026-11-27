@@ -37,7 +37,16 @@
   .announce{text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);padding:6px 16px 4px;line-height:1.7}
 
   /* header */
-  header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+  header .announce{max-height:64px;overflow:hidden;transition:max-height .35s ease,padding .35s ease,opacity .25s ease}
+  header .hdr{transition:padding .35s ease}
+  header .brand-logo{transition:height .35s ease}
+  header .util a{transition:opacity .2s}
+  header.scrolled{box-shadow:0 6px 18px -12px rgba(0,0,0,.25)}
+  header.scrolled .announce{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
+  header.scrolled .hdr{padding-top:12px!important;padding-bottom:12px!important}
+  header.scrolled .brand-logo{height:clamp(36px,2.6vw,52px)}
+  header.scrolled .util a{opacity:0;pointer-events:none;width:0;overflow:hidden}
   .hdr{max-width:var(--maxw);margin:0 auto;padding-left:var(--gutter)!important;padding-right:var(--gutter)!important;display:flex;align-items:center;justify-content:space-between;gap:40px;padding:22px 32px 24px}
   .brand{display:flex;align-items:center;gap:14px}
   .brand-logo{display:block;height:clamp(46px,3.6vw,76px);width:auto}
@@ -260,9 +269,8 @@
 </head>
 <body>
 
-<div class="announce" id="announce"></div>
-
-<header>
+<header id="siteHeader">
+  <div class="announce" id="announce"></div>
   <div class="hdr">
     <a href="#top" class="brand">
       <span id="brandSlot"></span>
@@ -697,6 +705,9 @@ $("#scrim").addEventListener("click",hideAll);
 document.addEventListener("submit",e=>{ if(e.target.id==="coForm") finishCheckout(e); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") hideAll(); });
 
+(function(){ const h=document.getElementById("siteHeader"); let on=false;
+  const tick=()=>{ const y=window.scrollY; if(!on&&y>40){on=true;h.classList.add("scrolled")} else if(on&&y<4){on=false;h.classList.remove("scrolled")} };
+  window.addEventListener("scroll",tick,{passive:true}); tick(); })();
 renderChrome(); renderHero(); renderTabs(); renderTrack(); renderTiles(); renderCart();
 </script>
 </body>
