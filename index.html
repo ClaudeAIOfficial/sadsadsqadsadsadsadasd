@@ -56,22 +56,44 @@
 
   /* hero slider */
   .hero{position:relative;aspect-ratio:2048/684;width:calc(100% - 2 * var(--gutter));max-width:calc(var(--maxw) - 2 * var(--gutter));margin:24px auto 0;overflow:hidden;background:var(--soft)}
+  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+  .slide.on{opacity:1;visibility:visible;transition:opacity .8s ease}
   .slide.banner{display:block}
   .slide.banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-  .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:grid;place-items:center;background-size:cover;background-position:center}
-  .slide.on{opacity:1}
-  .slide:not(.banner)::after{content:"";position:absolute;inset:0;background:rgba(20,22,28,.28)}
-  .slide .props{position:absolute;inset:0;pointer-events:none}
-  .slide .props div{position:absolute;filter:drop-shadow(0 26px 26px rgba(0,0,0,.28))}
-  .slide .copy{position:relative;z-index:2;text-align:center;color:#fff;padding:0 24px;max-width:900px}
-  .slide .kicker{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:18px}
-  .slide h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,6.6vw,92px);line-height:1;letter-spacing:.01em;text-transform:uppercase;margin-bottom:22px}
-  .slide .sub{font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:30px}
-  .btn-white{display:inline-block;background:#fff;color:var(--ink);padding:15px 34px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s}
-  .btn-white:hover{background:var(--ink);color:#fff}
-  .dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
-  .dot{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.25)}
-  .dot.on{background:var(--ink);border-color:#fff}
+
+  /* promo banners (HTML, real buttons) */
+  .promo{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--bg);color:var(--fg);overflow:hidden}
+  .promo::before{content:attr(data-watermark);position:absolute;right:-1%;bottom:-14%;font-family:var(--display);font-weight:700;font-size:26vw;line-height:1;letter-spacing:-.02em;color:var(--fg);opacity:.05;white-space:nowrap;pointer-events:none}
+  .promo .glow{position:absolute;inset:0;background:radial-gradient(60% 90% at 78% 50%,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+  .promo .rule{position:absolute;left:6%;right:6%;top:9%;height:3px;background:var(--ac);opacity:.9}
+  .promo .txt{position:relative;z-index:3;padding-left:7%;padding-right:2%}
+  .promo .kick{display:inline-flex;align-items:center;gap:.8em;font-size:clamp(10px,.8vw,17px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ac);margin-bottom:1.1vw}
+  .promo .kick::before{content:"";width:2.2em;height:2px;background:var(--ac)}
+  .promo h2{font-family:var(--display);font-weight:600;font-size:clamp(28px,4.5vw,112px);line-height:.92;letter-spacing:.005em;text-transform:uppercase;margin-bottom:1vw}
+  .promo h2 em{font-style:italic;text-transform:none;font-weight:500;color:var(--ac)}
+  .promo p{font-size:clamp(12px,1.05vw,22px);line-height:1.45;opacity:.88;max-width:30em;margin-bottom:1.7vw}
+  .promo .btns{display:flex;gap:clamp(8px,.8vw,16px);flex-wrap:wrap}
+  .pbtn{display:inline-block;padding:clamp(9px,.85vw,18px) clamp(16px,1.7vw,38px);font-size:clamp(10px,.78vw,16px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:transform .2s,background .2s,color .2s,box-shadow .2s;cursor:pointer}
+  .pbtn.solid{background:var(--ac);color:var(--acfg)}
+  .pbtn.solid:hover{box-shadow:0 10px 24px -10px var(--ac);transform:translateY(-2px)}
+  .pbtn.ghost{box-shadow:inset 0 0 0 1.5px var(--fg);color:var(--fg)}
+  .pbtn.ghost:hover{background:var(--fg);color:var(--bg)}
+  .promo .art{position:relative;height:100%;z-index:2}
+  .promo .art img{position:absolute;filter:drop-shadow(0 1.3vw 1.4vw rgba(0,0,0,.38));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .slide.on .promo .art img{animation:floatin .9s cubic-bezier(.2,.8,.2,1) both}
+  .slide.on .promo .art img:nth-child(2){animation-delay:.08s}
+  .slide.on .promo .art img:nth-child(3){animation-delay:.16s}
+  @keyframes floatin{from{opacity:0;translate:0 6%}to{opacity:1;translate:0 0}}
+  .promo .person{position:absolute;bottom:0;height:100%;width:auto;z-index:1;filter:none}
+  .promo .price-tag{position:absolute;z-index:3;background:var(--ac);color:var(--acfg);border-radius:50%;width:clamp(56px,6vw,130px);aspect-ratio:1;display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(10px,.95vw,20px);line-height:1.1;transform:rotate(-10deg);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+  .promo .price-tag b{display:block;font-family:var(--display);font-size:1.9em;font-weight:700}
+
+  .harrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:clamp(34px,2.6vw,52px);height:clamp(34px,2.6vw,52px);border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transition:opacity .2s}
+  .hero:hover .harrow{opacity:1}
+  .harrow.l{left:1.2%}.harrow.r{right:1.2%}
+  .dots{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:4}
+  .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+  .dot.on{background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
 
   /* trending carousel */
   .trend{padding-top:34px;padding-bottom:70px}
@@ -206,13 +228,18 @@
     .util{display:none}
     .hdr{flex-direction:column;gap:16px}
     nav.main{gap:16px;font-size:11px;flex-wrap:wrap;justify-content:center}
-    .hero{width:100%;margin-top:0}
+    .hero{width:100%;margin-top:0;aspect-ratio:4/3}
+    .slide.banner img{object-position:59% center}
+    .promo{grid-template-columns:1fr}
+    .promo .txt{padding:0 7%}
+    .promo h2{font-size:34px;margin-bottom:10px}
+    .promo .kick{font-size:10px;margin-bottom:10px}
+    .promo p{font-size:13px;margin-bottom:14px;max-width:21em}
+    .promo .art{position:absolute;inset:0 -12% 0 38%;opacity:.4}
+    .promo .price-tag{display:none}
+    .harrow{display:none}
     .tabs{padding-left:0;gap:24px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
     .tab{font-size:16px;white-space:nowrap}
-    .slide h1{font-size:34px;margin-bottom:12px}
-    .slide .kicker{margin-bottom:10px;font-size:12px}
-    .slide .sub{margin-bottom:16px;font-size:12px}
-    .slide .props{display:none}
     .carousel{padding:0}
     .arrow{display:none}
     .track{grid-auto-columns:70%;gap:16px}
@@ -342,8 +369,38 @@ const CONFIG = {
   freeShippingAt: 75,
   // Hero slides: set image to a banner photo path to replace the drawn background
   slides: [
-    // Image-only banner: text and button are part of the image, so the whole banner is the link
-    { banner:"images/gift-shop-banner.jpg", alt:"The Gift Shop: discover more", tab:"all" },
+    // Image banner: text and button are baked into the picture, so the whole banner links
+    { type:"image", src:"images/gift-shop-banner.jpg", alt:"The Gift Shop: discover more", tab:"all" },
+
+    // HTML promo banners. To add an official photo of Mamdani, set person:{src:"images/your-cutout.png", right:"2%"}
+    // (a transparent PNG cutout works best). Buttons: tab = a Trending tab, filter = product types, open = a product id.
+    { type:"promo", watermark:"NYC",
+      theme:{bg:"linear-gradient(115deg,#1533b8 0%,#1f46d6 55%,#2a55e8 100%)", fg:"#ffffff", ac:"#ffb627", acfg:"#10205e"},
+      kicker:"Official collection", title:"Zohran <em>for</em><br>New York City",
+      text:"Tees, hoodies, long-sleeves and hats in campaign blue.",
+      buttons:[{label:"Shop apparel", tab:"apparel", style:"solid"},{label:"Shop hats", filter:"cap", style:"ghost"}],
+      art:[{src:"images/cutouts/tee-hot-dads.webp", left:"2%", top:"20%", w:"34%", rot:-9},
+           {src:"images/cutouts/hoodie-nyc.webp", left:"30%", top:"8%", w:"40%", rot:2},
+           {src:"images/cutouts/cap-trucker.webp", left:"68%", top:"30%", w:"26%", rot:10}],
+      tag:{top:"10%", left:"64%", line1:"From", price:"$28"}, person:null },
+
+    { type:"promo", watermark:"NEW YORK", rule:true,
+      theme:{bg:"linear-gradient(115deg,#0f1b30 0%,#16294a 60%,#1c3560 100%)", fg:"#ffffff", ac:"#f7b11a", acfg:"#0f1b30"},
+      kicker:"New drop", title:"For an <em>affordable</em><br>New York",
+      text:"The subway-sign tee in navy, plus the button to match.",
+      buttons:[{label:"Shop the tee", open:"tee-affordable", style:"solid"},{label:"All tees", filter:"tee", style:"ghost"}],
+      art:[{src:"images/cutouts/tee-affordable.webp", left:"20%", top:"16%", w:"40%", rot:-3},
+           {src:"images/cutouts/pin-nyc.webp", left:"60%", top:"40%", w:"26%", rot:12}],
+      tag:{top:"12%", left:"68%", line1:"Only", price:"$30"}, person:null },
+
+    { type:"promo", watermark:"112",
+      theme:{bg:"radial-gradient(120% 140% at 80% 50%,#2a2780 0%,#191657 45%,#0f0d36 100%)", fg:"#f6efe1", ac:"#d8b46a", acfg:"#141147"},
+      kicker:"Commemorative", title:"The 112th<br><em>Mayor</em> Mug",
+      text:"Cobalt ceramic with a gold print marking a new chapter at City Hall.",
+      buttons:[{label:"Shop the mug", open:"mug", style:"solid"},{label:"Accessories", filter:"coin,mug,pin", style:"ghost"}],
+      art:[{src:"images/cutouts/mug-112th-mayor.webp", left:"16%", top:"12%", w:"50%", rot:-4},
+           {src:"images/cutouts/longsleeve-nyc.webp", left:"66%", top:"24%", w:"24%", rot:8}],
+      tag:{top:"10%", left:"10%", line1:"Just", price:"$22"}, person:null }
   ]
 };
 
@@ -444,26 +501,35 @@ function renderChrome(){
 }
 
 /* ---------- hero ---------- */
-const PROP_POS = { 1:[{left:"4%",top:"22%",width:"22%",rot:-8}], 2:[{left:"3%",top:"14%",width:"24%",rot:-8},{right:"5%",top:"20%",width:"18%",rot:10}] };
+function actionAttrs(o){ return o.open?`data-open="${o.open}"`:o.filter?`data-filter="${o.filter}"`:`data-tab="${o.tab||"all"}"`; }
 function renderHero(){
+  const n=CONFIG.slides.length;
   $("#hero").innerHTML = CONFIG.slides.map((s,i)=>{
-    if(s.banner) return `<a class="slide banner ${i===0?"on":""}" href="#trend" ${s.filter?`data-filter="${s.filter}"`:`data-tab="${s.tab||"all"}"`}><img src="${s.banner}" alt="${s.alt||""}"></a>`;
-    const pos=PROP_POS[s.props.length]||[];
-    const props = s.image ? "" : `<div class="props">${s.props.map((a,j)=>{const q=pos[j]||{};const p=byArt(a);
-      const col = a==="hoodie"?p.colors[2].h : p.colors[0].h;
-      return `<div style="${q.left?`left:${q.left};`:""}${q.right?`right:${q.right};`:""}top:${q.top};width:${q.width};transform:rotate(${q.rot}deg)">${artSVG(a,col)}</div>`}).join("")}</div>`;
-    return `<div class="slide ${i===0?"on":""}" style="background:${s.image?`url('${s.image}') center/cover`:s.bg}">
-      ${props}
-      <div class="copy">
-        <div class="kicker">${s.kicker}</div>
-        <h1>${s.title}</h1>
-        <div class="sub">${s.sub}</div>
-        <a href="#trend" class="btn-white" ${s.filter?`data-filter="${s.filter}"`:`data-tab="${s.tab||"all"}"`}>${s.cta}</a>
-      </div></div>`;
-  }).join("") + (CONFIG.slides.length>1 ? `<div class="dots">${CONFIG.slides.map((_,i)=>`<button class="dot ${i===0?"on":""}" data-slide="${i}" aria-label="Slide ${i+1}"></button>`).join("")}</div>` : "");
-  clearInterval(timer); if(CONFIG.slides.length>1) timer=setInterval(()=>goSlide((slide+1)%CONFIG.slides.length),6000);
+    const on = i===0?"on":"";
+    if(s.type==="image") return `<a class="slide banner ${on}" href="#trend" ${actionAttrs(s)}><img src="${s.src}" alt="${s.alt||""}"></a>`;
+    const t=s.theme;
+    const person = s.person&&s.person.src ? `<img class="person" src="${s.person.src}" alt="${s.person.alt||""}" style="right:${s.person.right||"2%"}">` : "";
+    const art = s.art.map(a=>`<img src="${a.src}" alt="" style="left:${a.left};top:${a.top};width:${a.w};transform:rotate(${a.rot||0}deg)">`).join("");
+    const tag = s.tag ? `<div class="price-tag" style="top:${s.tag.top};left:${s.tag.left}"><span>${s.tag.line1}<b>${s.tag.price}</b></span></div>` : "";
+    return `<div class="slide ${on}"><div class="promo" data-watermark="${s.watermark||""}" style="position:absolute;inset:0;--bg:${t.bg};--fg:${t.fg};--ac:${t.ac};--acfg:${t.acfg}">
+      <div class="glow"></div>${s.rule?'<div class="rule"></div>':""}
+      <div class="txt">
+        <div class="kick">${s.kicker}</div>
+        <h2>${s.title}</h2>
+        <p>${s.text}</p>
+        <div class="btns">${s.buttons.map(b=>`<a href="#trend" class="pbtn ${b.style||"solid"}" ${actionAttrs(b)}>${b.label}</a>`).join("")}</div>
+      </div>
+      <div class="art">${person}${art}${tag}</div>
+    </div></div>`;
+  }).join("") + (n>1 ? `
+    <button class="harrow l" data-hstep="-1" aria-label="Previous banner"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2 2 10l8 8"/></svg></button>
+    <button class="harrow r" data-hstep="1" aria-label="Next banner"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 2 8 8-8 8"/></svg></button>
+    <div class="dots">${CONFIG.slides.map((_,i)=>`<button class="dot ${i===0?"on":""}" data-slide="${i}" aria-label="Banner ${i+1}"></button>`).join("")}</div>` : "");
+  startRotation();
+  const hero=$("#hero"); hero.onmouseenter=()=>clearInterval(timer); hero.onmouseleave=startRotation;
 }
-function goSlide(i){ slide=i; $$(".slide").forEach((s,j)=>s.classList.toggle("on",j===i)); $$(".dot").forEach((d,j)=>d.classList.toggle("on",j===i)); }
+function startRotation(){ clearInterval(timer); if(CONFIG.slides.length>1) timer=setInterval(()=>goSlide((slide+1)%CONFIG.slides.length),7000); }
+function goSlide(i){ slide=(i+CONFIG.slides.length)%CONFIG.slides.length; $$(".slide").forEach((s,j)=>s.classList.toggle("on",j===slide)); $$(".dot").forEach((d,j)=>d.classList.toggle("on",j===slide)); }
 
 /* ---------- trending carousel ---------- */
 function renderTabs(){ $("#tabs").innerHTML=TABS.map(t=>`<button class="tab ${t.id===tab&&!only?"on":""}" data-tab="${t.id}">${t.label}</button>`).join(""); }
@@ -593,6 +659,8 @@ document.addEventListener("click",e=>{
   if(t.dataset.tab){ tab=t.dataset.tab; only=null; renderTabs(); renderTrack(); }
   if(t.dataset.filter){ only=t.dataset.filter; renderTabs(); renderTrack(); }
   if(t.dataset.slide){ goSlide(+t.dataset.slide); }
+  if(t.dataset.hstep){ goSlide(slide+(+t.dataset.hstep)); }
+  if(t.dataset.open){ e.preventDefault(); openProduct(t.dataset.open); }
   if(t.dataset.scroll){ const tr=$("#track"); tr.scrollBy({left:(+t.dataset.scroll)*tr.clientWidth*.8}); }
   if(t.classList.contains("pcard")) openProduct(t.dataset.id);
   if(t.dataset.color!==undefined){ sel.color=sel.p.colors[+t.dataset.color]; drawProduct(); }
