@@ -92,9 +92,9 @@
 
   /* collection tiles */
   .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-bottom:80px}
-  .ctile{position:relative;aspect-ratio:4/5;background:var(--soft);overflow:hidden;display:grid;place-items:center;cursor:pointer}
-  .ctile svg{width:62%;transition:transform .5s}
-  .ctile:hover svg{transform:scale(1.06) rotate(-2deg)}
+  .ctile{position:relative;aspect-ratio:4/5;background:var(--tile);overflow:hidden;display:grid;place-items:center;cursor:pointer}
+  .ctile svg,.ctile img{width:72%;margin-bottom:60px;transition:transform .5s}
+  .ctile:hover svg,.ctile:hover img{transform:scale(1.05)}
   .ctile .lbl{position:absolute;left:0;right:0;bottom:28px;text-align:center}
   .ctile .lbl h3{font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:.14em;text-transform:uppercase}
   .ctile .lbl span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:2px}
@@ -346,18 +346,21 @@ const CONFIG = {
    EDIT HERE: products. Set image to a photo path to replace the drawn mockup.
    ============================================================ */
 const PRODUCTS = [
-  { id:"tee", name:"Classic Tee", cat:"Tees", price:30, art:"tee", image:"", tag:"Bestseller", sale:false,
-    desc:"Heavyweight cotton tee with front print. Unisex fit.",
-    sizes:["S","M","L","XL","2XL"], colors:[{n:"Black",h:"#1b1c20"},{n:"White",h:"#f4f2ee"},{n:"Ember",h:"#e4572e"},{n:"Navy",h:"#22304f"}] },
+  { id:"tee", name:"Hot Dads for Zohran Tee", cat:"Tees", price:30, art:"tee", image:"images/tee-hot-dads.jpg", tag:"Bestseller", sale:false,
+    desc:"Soft cotton tee with the \"Hot Dads for Zohran, for New York City\" print. Unisex fit.",
+    sizes:["S","M","L","XL","2XL"], colors:[{n:"Royal blue",h:"#2347b8"}] },
+  { id:"hoodie", name:"Zohran for NYC Hoodie", cat:"Hoodies", price:60, art:"hoodie", image:"images/hoodie-nyc.jpg", tag:"New", sale:false,
+    desc:"Pullover fleece hoodie with the distressed \"Zohran for New York City\" print and front pouch.",
+    sizes:["S","M","L","XL","2XL"], colors:[{n:"Royal blue",h:"#2a35a8"}] },
+  { id:"cap", name:"Zohran for Mayor Cap", cat:"Hats", price:32, art:"cap", image:"images/cap-mayor.jpg", sale:false,
+    desc:"Embroidered six-panel dad cap with adjustable strap.",
+    sizes:["One size"], colors:[{n:"Royal blue",h:"#2a52c9"}] },
+  { id:"trucker", name:"Zohran for NYC Trucker Hat", cat:"Hats", price:28, art:"cap", image:"images/cap-trucker.jpg", sale:false,
+    desc:"Foam-front trucker hat with mesh back and snapback closure.",
+    sizes:["One size"], colors:[{n:"Royal blue",h:"#2433b5"}] },
   { id:"longsleeve", name:"Long-Sleeve Shirt", cat:"Shirts", price:38, art:"longsleeve", image:"", sale:true, was:45,
     desc:"Midweight long-sleeve with chest print and sleeve hit.",
     sizes:["S","M","L","XL","2XL"], colors:[{n:"White",h:"#f4f2ee"},{n:"Black",h:"#1b1c20"},{n:"Forest",h:"#2f4a3a"}] },
-  { id:"hoodie", name:"Pullover Hoodie", cat:"Hoodies", price:60, art:"hoodie", image:"", tag:"New", sale:false,
-    desc:"Brushed fleece hoodie with front pouch and embroidered chest logo.",
-    sizes:["S","M","L","XL","2XL"], colors:[{n:"Heather",h:"#9a9ca3"},{n:"Black",h:"#1b1c20"},{n:"Ember",h:"#e4572e"}] },
-  { id:"cap", name:"Embroidered Cap", cat:"Hats", price:28, art:"cap", image:"", sale:false,
-    desc:"Six-panel cotton twill cap with embroidered front and adjustable strap.",
-    sizes:["One size"], colors:[{n:"Navy",h:"#22304f"},{n:"Black",h:"#1b1c20"},{n:"Stone",h:"#d8cfbf"}] },
   { id:"coin", name:"Commemorative Coin", cat:"Coins", price:25, art:"coin", image:"", tag:"Limited", sale:false,
     desc:"Die-struck 1.75\" collectible coin in a protective capsule.",
     sizes:null, colors:[{n:"Antique brass",h:"#b08d57"},{n:"Silver",h:"#b9bcc2"}] }
@@ -366,13 +369,13 @@ const PRODUCTS = [
 const TABS = [
   {id:"all", label:"Trending now", match:()=>true},
   {id:"apparel", label:"Apparel", match:p=>["tee","longsleeve","hoodie"].includes(p.art)},
-  {id:"caps-coins", label:"Caps & coins", match:p=>["cap","coin"].includes(p.art)},
+  {id:"caps-coins", label:"Hats & coins", match:p=>["cap","coin"].includes(p.art)},
   {id:"sale", label:"Sale", match:p=>p.sale}
 ];
 const CATEGORY_TILES = [
-  {label:"Apparel", art:"tee", color:"#1b1c20", tab:"apparel"},
-  {label:"Hats", art:"cap", color:"#22304f", filter:"cap"},
-  {label:"Coins", art:"coin", color:"#b08d57", filter:"coin"}
+  {label:"Apparel", product:"hoodie", tab:"apparel"},
+  {label:"Hats", product:"trucker", filter:"cap"},
+  {label:"Coins", product:"coin", filter:"coin"}
 ];
 
 /* ---------- helpers ---------- */
@@ -458,7 +461,7 @@ function renderTrack(){
 function renderTiles(){
   $("#tiles").innerHTML = CATEGORY_TILES.map(t=>`
     <a class="ctile" href="#trend" ${t.filter?`data-filter="${t.filter}"`:`data-tab="${t.tab}"`}>
-      ${artSVG(t.art,t.color)}
+      ${visual(PRODUCTS.find(p=>p.id===t.product))}
       <div class="lbl"><h3>${t.label}</h3><span>Shop now</span></div>
     </a>`).join("");
 }
